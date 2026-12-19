@@ -1,19 +1,25 @@
 let ALL = [];
 const PAGE_SIZE = 20;
+const CHUNKS = 10;
 let filtered = [];
 let page = 1;
 
 async function load() {
-  const res = await fetch("data/matches.json");
-  ALL = await res.json();
+  const parts = await Promise.all(
+    Array.from({ length: CHUNKS }, (_, i) =>
+      fetch(`data/matches_${String(i + 1).padStart(2, "0")}.json`)
+        .then(r => r.json())
+    )
+  );
+  ALL = parts.flat();
   renderStats();
   bindControls();
   applyFilter();
 }
 
 function renderStats() {
-  const lb = new Set(ALL.map(x => x.libai_title));
-  const df = new Set(ALL.map(x => x.dufu_title));
+  const lb = new Set(ALL.map(x => x.libai_title).filter(Boolean));
+  const df = new Set(ALL.map(x => x.dufu_title).filter(Boolean));
   const avg = ALL.reduce((s, x) => s + x.similarity, 0) / ALL.length;
   document.getElementById("stats").innerHTML = `
     <div class="stat-card"><div class="label">诗句匹配总数</div><div class="value">${ALL.length.toLocaleString()}</div></div>
@@ -41,10 +47,12 @@ function applyFilter() {
   const min = document.getElementById("scoreRange").value / 100;
   filtered = ALL.filter(x => {
     if (x.similarity < min) return false;
-    if (q && !(x.libai_verse.includes(q) || x.dufu_verse.includes(q) ||
-               x.libai_title.includes(q) || x.dufu_title.includes(q))) return false;
+    // 原应用：关键词只搜索两句诗，不搜诗名
+    if (q && !(x.libai_verse.includes(q) || x.dufu_verse.includes(q))) return false;
     return true;
   });
+  // 默认相似度从高到低，稳定排序
+  filtered.sort((a, b) => b.similarity - a.similarity);
   page = 1;
   renderCards();
 }
@@ -64,7 +72,7 @@ function renderCards() {
 
   const box = document.getElementById("cards");
   if (slice.length === 0) {
-    box.innerHTML = "<p style='color:#887B67'>没有找到符合条件的诗句。请更换关键词或降低相似度门槛。</p>";
+    box.innerHTML = "<p style='color:#887B67'>没有找到符合条件的诗句。请尝试更换关键词或降低相似度门槛。</p>";
     return;
   }
 
