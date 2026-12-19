@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #F6F2E9; color: #302E29; line-height: 1.6;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.hero { text-align: center; padding: 28px 10px 24px; border-bottom: 1px solid #D9CEBA; margin-bottom: 25px; }
+.hero-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 38px; letter-spacing: 9px; color: #34372F; font-weight: 600;
+}
+.hero-subtitle { color: #887B67; font-size: 14px; letter-spacing: 3px; margin-top: 12px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto 25px; padding: 0 20px; }
+.stat-card { background: #EEE8DC; border: 1px solid #E1D8C8; border-radius: 8px; padding: 13px 16px; text-align: center; }
+.stat-card .label { color: #887B67; font-size: 13px; }
+.stat-card .value { color: #48483E; font-size: 22px; font-weight: 600; margin-top: 4px; }
+
+.toolbar { max-width: 1180px; margin: 0 auto 18px; padding: 0 20px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.toolbar input[type="text"] { flex: 1; min-width: 220px; padding: 9px 12px; background: #FFFCF6; border: 1px solid #D9CEBA; border-radius: 6px; font-size: 14px; }
+.slider-box { display: flex; align-items: center; gap: 10px; color: #514B3E; font-size: 14px; }
+
+.result-number { max-width: 1180px; margin: 0 auto 14px; padding: 0 20px; color: #887B67; font-size: 13px; }
+.pager { max-width: 1180px; margin: 0 auto 18px; padding: 0 20px; display: flex; gap: 16px; align-items: center; }
+.pager button { background: #EEE8DC; color: #514B3E; border: 1px solid #D9CEBA; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+.pager button:hover { border-color: #A58A5C; color: #6D5838; }
+.pager span { font-size: 14px; color: #514B3E; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+.card { background: rgba(255,253,248,.65); border: 1px solid #DED5C6; border-radius: 9px; padding: 18px 20px; margin-bottom: 16px; }
+.card .match-id { color: #A69A87; font-size: 12px; margin-bottom: 10px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.poet-label { font-size: 13px; letter-spacing: 2px; margin-bottom: 10px; font-weight: 600; }
+.libai-label { color: #587B78; }
+.dufu-label { color: #A36F4D; }
+.poem-title { font-family: "Songti SC", "STSong", serif; font-size: 17px; color: #4B493F; margin-bottom: 13px; font-weight: 600; }
+.poem-verse { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif; font-size: 21px; line-height: 1.9; color: #292923; word-break: break-word; }
+.score-line { text-align: center; color: #967B4E; font-size: 13px; letter-spacing: 1px; padding: 12px 0 4px; }
+.score-number { font-family: Georgia, serif; font-size: 24px; font-weight: 600; color: #987744; }
+.details { margin-top: 10px; }
+.details summary { cursor: pointer; color: #887B67; font-size: 13px; }
+.details .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; font-size: 13px; color: #514B3E; }
+.footer { text-align: center; color: #A69A87; font-size: 12px; padding-top: 35px; letter-spacing: 2px; }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .pair { grid-template-columns: 1fr; }
+  .hero-title { font-size: 28px; letter-spacing: 5px; }
+}

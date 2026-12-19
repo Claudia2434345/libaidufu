@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>诗意相逢｜李白与杜甫</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1 class="hero-title">诗 意 相 逢</h1>
+    <p class="hero-subtitle">李白 · 杜甫 · 诗句关联交互展</p>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar">
+    <input type="text" id="searchBox" placeholder="输入诗句关键词……">
+    <div class="slider-box">
+      <label>最低相似度：<span id="scoreLabel">70%</span></label>
+      <input type="range" id="scoreRange" min="70" max="100" value="70" step="1">
+    </div>
+  </section>
+
+  <p class="result-number" id="resultCount"></p>
+  <nav class="pager">
+    <button id="prevBtn">上一页</button>
+    <span id="pageInfo"></span>
+    <button id="nextBtn">下一页</button>
+  </nav>
+
+  <main id="cards"></main>
+
+  <footer class="footer">诗意相逢 · 李白与杜甫诗句关联研究</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
